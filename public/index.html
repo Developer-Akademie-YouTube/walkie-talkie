@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="de">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Walkie‑Talkie Lobby</title>
+    <link rel="stylesheet" href="/style.css" />
+</head>
+
+<body>
+    <div id="app">
+        <header>
+            <h1>Walkie‑Talkie Lobby</h1>
+            <div id="status">
+                <span id="selfId">…</span>
+                <span>Teilnehmer: <strong id="peerCount">0</strong></span>
+            </div>
+        </header>
+
+
+        <main>
+            <div id="controls">
+                <button id="pttBtn" class="big" title="Gedrückt halten zum Sprechen (Leertaste)">🎙️ Gedrückt halten zum
+                    Sprechen</button>
+                <label class="toggle">
+                    <input type="checkbox" id="lockTalk" />
+                    <span>Mic einrasten (dauerhaft senden)</span>
+                </label>
+                <div id="micState" class="pill off">Mic AUS</div>
+            </div>
+
+
+            <section id="peersSection">
+                <h2>Teilnehmer</h2>
+                <ul id="peers"></ul>
+            </section>
+        </main>
+    </div>
+
+
+    <!-- Autoplay/Mic Unlock Overlay -->
+    <div id="unlockOverlay" class="overlay">
+        <div class="card">
+            <h3>Audio aktivieren</h3>
+            <p>Einmal tippen/klicken, damit Mikrofon & Wiedergabe starten dürfen.</p>
+            <button id="unlockBtn">Jetzt aktivieren</button>
+        </div>
+    </div>
+
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script type="module" src="/client.js"></script>
+</body>
+
+</html>
